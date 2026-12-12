@@ -4,7 +4,9 @@ import pandas as pd
 import numpy as np
 from src.exception import CustomException
 import dill
+
 from sklearn.metrics import r2_score
+from sklearn.model_selection import GridSearchCV
 
 def save_object(file_path,obj):
     try:
@@ -21,12 +23,20 @@ def save_object(file_path,obj):
     except Exception as e:
         raise CustomException(e,sys)
 
-def evaluate_model(X_train,y_train,X_test,y_test,models):
+def evaluate_model(X_train,y_train,X_test,y_test,models,params):
     try:
         report={}
 
         for key,val in models.items():
+            i=0
             model=val
+            param=params[key]
+
+            gs=GridSearchCV(model,param,cv=3)
+            gs.fit(X_train,y_train)
+            # for hyper parameter tunning 
+
+            model.set_params(**gs.best_params_)
             model.fit(X_train,y_train) # train model 
 
             y_train_pred=model.predict(X_train)
