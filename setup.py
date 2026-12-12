@@ -24,7 +24,4 @@ setup(
     author_email='yogeshpimpalkar96@gmail.com',
     packages=find_packages(),
     install_requires=get_req('requirement.txt')
-
-
-
 )
